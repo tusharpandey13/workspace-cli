@@ -1,6 +1,6 @@
 {
   "name": "@tusharpandey13/space-cli",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Stack-agnostic CLI tool to automate multi-worktree development workflows for any codebase.",
   "preferGlobal": true,
   "bin": {
@@ -93,5 +93,13 @@
     "*.{ts,js}": [
       "eslint --fix"
     ]
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tusharpandey13/workspace-cli.git"
+  },
+  "homepage": "https://github.com/tusharpandey13/workspace-cli#readme",
+  "bugs": {
+    "url": "https://github.com/tusharpandey13/workspace-cli/issues"
   }
 }
