@@ -31,7 +31,7 @@ describe('validateGitHubIdsExistence', () => {
   });
 
   it('should skip validation when no issue IDs provided', async () => {
-    await validateGitHubIdsExistence([], 'auth0', 'nextjs-auth0');
+    await validateGitHubIdsExistence([], 'example-org', 'nextjs');
 
     expect(global.fetch).not.toHaveBeenCalled();
   });
@@ -43,10 +43,10 @@ describe('validateGitHubIdsExistence', () => {
       json: async () => ({ number: 123, title: 'Test Issue', state: 'open' }),
     });
 
-    await validateGitHubIdsExistence([123], 'auth0', 'nextjs-auth0');
+    await validateGitHubIdsExistence([123], 'example-org', 'nextjs');
 
     expect(global.fetch).toHaveBeenCalledWith(
-      'https://api.github.com/repos/auth0/nextjs-auth0/issues/123',
+      'https://api.github.com/repos/example-org/nextjs/issues/123',
       expect.objectContaining({
         headers: expect.objectContaining({
           Authorization: 'Bearer test-token',
@@ -68,7 +68,7 @@ describe('validateGitHubIdsExistence', () => {
         json: async () => ({ number: 456, title: 'Test Issue 2', state: 'open' }),
       });
 
-    await validateGitHubIdsExistence([123, 456], 'auth0', 'nextjs-auth0');
+    await validateGitHubIdsExistence([123, 456], 'example-org', 'nextjs');
 
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
@@ -80,8 +80,8 @@ describe('validateGitHubIdsExistence', () => {
       json: async () => ({ message: 'Not Found' }),
     });
 
-    await expect(validateGitHubIdsExistence([999], 'auth0', 'nextjs-auth0')).rejects.toThrow(
-      '❌ Issue #999 not found in auth0/nextjs-auth0',
+    await expect(validateGitHubIdsExistence([999], 'example-org', 'nextjs')).rejects.toThrow(
+      '❌ Issue #999 not found in example-org/nextjs',
     );
   });
 
@@ -92,8 +92,8 @@ describe('validateGitHubIdsExistence', () => {
       json: async () => ({ message: 'Unauthorized' }),
     });
 
-    await expect(validateGitHubIdsExistence([123], 'auth0', 'nextjs-auth0')).rejects.toThrow(
-      '❌ Access denied to auth0/nextjs-auth0',
+    await expect(validateGitHubIdsExistence([123], 'example-org', 'nextjs')).rejects.toThrow(
+      '❌ Access denied to example-org/nextjs',
     );
   });
 
@@ -102,7 +102,7 @@ describe('validateGitHubIdsExistence', () => {
 
     // In unauthenticated mode, should attempt validation but may fail due to rate limits or missing issues
     // This tests that the client allows unauthenticated attempts rather than throwing auth errors
-    await expect(validateGitHubIdsExistence([123], 'auth0', 'nextjs-auth0')).rejects.toThrow(
+    await expect(validateGitHubIdsExistence([123], 'example-org', 'nextjs')).rejects.toThrow(
       /Failed to validate issue #123/,
     );
   });
@@ -114,7 +114,7 @@ describe('validateGitHubIdsExistence', () => {
       json: async () => ({ number: 456, title: 'Test Issue', state: 'open' }), // Different ID
     });
 
-    await expect(validateGitHubIdsExistence([123], 'auth0', 'nextjs-auth0')).rejects.toThrow(
+    await expect(validateGitHubIdsExistence([123], 'example-org', 'nextjs')).rejects.toThrow(
       'Issue ID mismatch: expected 123, got 456',
     );
   });
@@ -122,7 +122,7 @@ describe('validateGitHubIdsExistence', () => {
   it('should throw error for network/fetch failure', async () => {
     (global.fetch as any).mockRejectedValue(new Error('Network error'));
 
-    await expect(validateGitHubIdsExistence([123], 'auth0', 'nextjs-auth0')).rejects.toThrow(
+    await expect(validateGitHubIdsExistence([123], 'example-org', 'nextjs')).rejects.toThrow(
       '❌ GitHub API request failed for issue #123',
     );
   });

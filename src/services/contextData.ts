@@ -143,10 +143,6 @@ export class ContextDataFetcher {
     'raw.githubusercontent.com',
     'gist.github.com',
 
-    // Auth0 official
-    'auth0.com',
-    'auth0-samples.github.io',
-
     // Package registries
     'npmjs.com',
     'www.npmjs.com',
@@ -158,8 +154,6 @@ export class ContextDataFetcher {
 
     // Documentation sites (specific, not wildcard)
     'docs.github.com',
-    'docs.auth0.com',
-    'developer.auth0.com',
     'docs.microsoft.com',
     'docs.google.com',
     'docs.python.org',

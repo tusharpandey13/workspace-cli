@@ -10,7 +10,7 @@ function createMockGitHubIssue(overrides: Partial<GitHubIssueData> = {}): GitHub
     body: 'Test body',
     state: 'open',
     type: 'issue',
-    url: 'https://github.com/auth0/test/issues/123',
+    url: 'https://github.com/example-org/test/issues/123',
     created_at: '2024-01-01T00:00:00Z',
     updated_at: '2024-01-01T00:00:00Z',
     labels: [],

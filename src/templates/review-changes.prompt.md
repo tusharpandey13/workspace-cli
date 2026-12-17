@@ -177,7 +177,7 @@ Before finalizing this review, ask yourself:
 ### Technical Accuracy Check
 
 - [ ] **Are my technical assessments correct and justified?**
-- [ ] **Have I verified my understanding of the Auth0 SDK patterns?**
+- [ ] **Have I verified my understanding of the SDK patterns?**
 - [ ] **Are my performance and security concerns valid?**
 
 ### Communication Check
@@ -208,7 +208,7 @@ Follow the structured output format above to provide:
 
 - Review each finding for accuracy and necessity
 - Verify all file references and line numbers are correct
-- Confirm recommendations align with Auth0 SDK best practices
+- Confirm recommendations align with SDK best practices
 - Validate that approval status matches the severity of findings
   </deliverable>
 

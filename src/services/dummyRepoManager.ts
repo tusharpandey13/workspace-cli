@@ -347,7 +347,7 @@ export class DummyRepoManager {
       // Create API directory structure (for test compatibility)
       await fs.ensureDir(path.join(repoPath, 'pages/api/auth'));
       await fs.writeFile(
-        path.join(repoPath, 'pages/api/auth/[...auth0].js'),
+        path.join(repoPath, 'pages/api/auth/[...auth].js'),
         `// Generic authentication handler\nmodule.exports = (req, res) => {\n  // Generic auth handling logic\n  res.status(200).json({ message: 'Auth endpoint' });\n};\n`,
       );
 

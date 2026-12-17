@@ -93,7 +93,7 @@ Seamless handling of environment configuration with intelligent prompting.
 **Example workflow:**
 
 ```bash
-space init auth0-nextjs feature/sso-integration
+space init nextjs feature/sso-integration
 # Prompts: "Environment file 'next.env.local' is required but not configured. Would you like to set it up now?"
 # Copies template from env-files/next.env.local with placeholder substitution
 ```

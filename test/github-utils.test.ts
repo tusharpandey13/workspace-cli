@@ -36,31 +36,31 @@ describe('GitHub Utils', () => {
 
   describe('extractGitHubRepoInfo', () => {
     it('should extract org and repo from HTTPS GitHub URL', () => {
-      const result = extractGitHubRepoInfo('https://github.com/auth0/nextjs-auth0.git');
+      const result = extractGitHubRepoInfo('https://github.com/example-org/nextjs.git');
 
       expect(result).toEqual({
-        org: 'auth0',
-        repo: 'nextjs-auth0',
+        org: 'example-org',
+        repo: 'nextjs',
         isGitHub: true,
       });
     });
 
     it('should extract org and repo from SSH GitHub URL', () => {
-      const result = extractGitHubRepoInfo('git@github.com:auth0/nextjs-auth0.git');
+      const result = extractGitHubRepoInfo('git@github.com:example-org/nextjs.git');
 
       expect(result).toEqual({
-        org: 'auth0',
-        repo: 'nextjs-auth0',
+        org: 'example-org',
+        repo: 'nextjs',
         isGitHub: true,
       });
     });
 
     it('should handle GitHub URLs without .git suffix', () => {
-      const result = extractGitHubRepoInfo('https://github.com/auth0/nextjs-auth0');
+      const result = extractGitHubRepoInfo('https://github.com/example-org/nextjs');
 
       expect(result).toEqual({
-        org: 'auth0',
-        repo: 'nextjs-auth0',
+        org: 'example-org',
+        repo: 'nextjs',
         isGitHub: true,
       });
     });
@@ -131,7 +131,7 @@ describe('GitHub Utils', () => {
         json: async () => mockPrData,
       });
 
-      const result = await fetchPullRequestInfo(2344, 'auth0', 'nextjs-auth0', false);
+      const result = await fetchPullRequestInfo(2344, 'example-org', 'nextjs', false);
 
       expect(result).toEqual({
         number: 2344,
@@ -142,7 +142,7 @@ describe('GitHub Utils', () => {
       });
 
       expect(global.fetch).toHaveBeenCalledWith(
-        'https://api.github.com/repos/auth0/nextjs-auth0/pulls/2344',
+        'https://api.github.com/repos/example-org/nextjs/pulls/2344',
         expect.objectContaining({
           headers: expect.objectContaining({
             Authorization: 'Bearer test-token',
@@ -152,7 +152,7 @@ describe('GitHub Utils', () => {
     });
 
     it('should return mock data in dry-run mode', async () => {
-      const result = await fetchPullRequestInfo(2344, 'auth0', 'nextjs-auth0', true);
+      const result = await fetchPullRequestInfo(2344, 'example-org', 'nextjs', true);
 
       expect(result).toEqual({
         number: 2344,
@@ -172,8 +172,8 @@ describe('GitHub Utils', () => {
         json: async () => ({ message: 'Not Found' }),
       });
 
-      await expect(fetchPullRequestInfo(999, 'auth0', 'nextjs-auth0', false)).rejects.toThrow(
-        'PR #999 not found in auth0/nextjs-auth0. Please verify the PR exists and you have access.',
+      await expect(fetchPullRequestInfo(999, 'example-org', 'nextjs', false)).rejects.toThrow(
+        'PR #999 not found in example-org/nextjs. Please verify the PR exists and you have access.',
       );
     });
 
@@ -208,7 +208,7 @@ describe('GitHub Utils', () => {
         json: async () => mockPrDataNoBranch,
       });
 
-      await expect(fetchPullRequestInfo(2344, 'auth0', 'nextjs-auth0', false)).rejects.toThrow(
+      await expect(fetchPullRequestInfo(2344, 'example-org', 'nextjs', false)).rejects.toThrow(
         'Unable to determine branch name for PR #2344',
       );
     });
@@ -236,7 +236,7 @@ describe('GitHub Utils', () => {
         json: async () => mockPrData,
       });
 
-      const result = await getCachedPullRequestInfo(2344, 'auth0', 'nextjs-auth0', false);
+      const result = await getCachedPullRequestInfo(2344, 'example-org', 'nextjs', false);
 
       expect(result.branchName).toBe('feature/auth-fix');
       expect(global.fetch).toHaveBeenCalledTimes(1);
@@ -263,14 +263,14 @@ describe('GitHub Utils', () => {
       });
 
       // First call - should make API request
-      const result1 = await getCachedPullRequestInfo(uniquePrId, 'auth0', 'nextjs-auth0', false);
+      const result1 = await getCachedPullRequestInfo(uniquePrId, 'example-org', 'nextjs', false);
       expect(global.fetch).toHaveBeenCalledTimes(1);
 
       // Reset mock to ensure no additional calls
       vi.clearAllMocks();
 
       // Second call - should use cache
-      const result2 = await getCachedPullRequestInfo(uniquePrId, 'auth0', 'nextjs-auth0', false);
+      const result2 = await getCachedPullRequestInfo(uniquePrId, 'example-org', 'nextjs', false);
 
       expect(result1).toEqual(result2);
       expect(global.fetch).not.toHaveBeenCalled();

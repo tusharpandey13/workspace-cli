@@ -1638,7 +1638,7 @@ export function initCommand(program: Command): void {
     .description('Initialize a new space with git worktrees for development')
     .argument(
       '[project_identifier]',
-      'Project key or repo name (e.g., java/auth0-java, next/nextjs-auth0). If omitted, interactive mode will be used.',
+      'Project key or repo name (e.g., java/java, next/nextjs). If omitted, interactive mode will be used.',
     )
     .argument(
       '[args...]',
@@ -1665,16 +1665,16 @@ Examples:
   $ space init next feature/my-new-feature
     Initialize space for 'next' project using project key
 
-  $ space init auth0-java feature/my-new-feature  
+  $ space init java feature/my-new-feature  
     Initialize space for 'java' project using repository name
 
   $ space init java 123 456 bugfix/issue-123
     Initialize space for java project for GitHub issues 123 & 456
 
-  $ space init nextjs-auth0 --pr 789
+  $ space init nextjs --pr 789
     Initialize space using repo name for pull request #789 (uses detected branch name)
 
-  $ space init nextjs-auth0 --pr 789 review/feature-branch
+  $ space init nextjs --pr 789 review/feature-branch
     Initialize space for PR #789 with custom workspace path
 
   $ space init spa feature/test --dry-run
@@ -1692,7 +1692,7 @@ Description:
   The command signature is: init <project_identifier> <...github_ids> <branch_name>
   where project_identifier can be either:
   - A project key from config.yaml (e.g., next, spa, node, java)
-  - A repository name extracted from the repo URL (e.g., nextjs-auth0, auth0-spa-js)
+  - A repository name extracted from the repo URL (e.g., nextjs, spa-js)
 
   Use --analyse to create an analysis-only space that populates prompt files
   with GitHub data and project context without setting up git worktrees. This is

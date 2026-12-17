@@ -139,7 +139,7 @@ ISSUE_JSON
                 ;;
             repos/*)
                 # Repository API call
-                echo '{"name": "test-repo", "full_name": "auth0/nextjs-auth0", "private": false}'
+                echo '{"name": "test-repo", "full_name": "example-org/nextjs", "private": false}'
                 exit 0
                 ;;
             *)
@@ -513,13 +513,13 @@ generate_test_config() {
 projects:
   test:
     name: 'Test Project'
-    repo: 'https://github.com/auth0/nextjs-auth0.git'
-    sample_repo: 'https://github.com/auth0-samples/auth0-nextjs-samples.git'
+    repo: 'https://github.com/example-org/nextjs.git'
+    sample_repo: 'https://github.com/example-org/nextjs-samples.git'
     env_file: 'test.env.local'
   
   test2:
     name: 'Second Test Project'
-    repo: 'https://github.com/auth0/auth0-spa-js.git'
+    repo: 'https://github.com/example-org/spa-js.git'
     env_file: 'test2.env.local'
 
 global:
@@ -551,7 +551,7 @@ generate_minimal_config() {
 projects:
   minimal:
     name: 'Minimal Test Project'
-    repo: 'https://github.com/auth0/nextjs-auth0.git'
+    repo: 'https://github.com/example-org/nextjs.git'
 
 global:
   src_dir: '$TEST_BASE_DIR/src'

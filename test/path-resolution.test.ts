@@ -54,7 +54,7 @@ projects:
 
     it('should resolve relative sample_repo paths relative to src_dir', async () => {
       const srcDir = path.join(tempDir, 'src');
-      const sampleRepo = 'auth0-samples';
+      const sampleRepo = 'example-samples';
       const expectedPath = path.join(srcDir, sampleRepo);
 
       const configContent = `
@@ -66,7 +66,7 @@ projects:
     name: "Test Project"
     repo: "~/src/test-sdk"
     sample_repo: "${sampleRepo}"
-    github_org: "auth0"
+    github_org: "example-org"
 `;
 
       await fs.writeFile(tempConfigPath, configContent);
@@ -160,7 +160,7 @@ projects:
     name: "Test Project"
     repo: "${sdkRepo}"
     sample_repo: "${sampleRepo}"
-    github_org: "auth0"
+    github_org: "example-org"
 `;
 
       await fs.writeFile(tempConfigPath, configContent);
@@ -197,7 +197,7 @@ projects:
     name: "Test Project"
     repo: "${sdkRepo}"
     sample_repo: "test-samples"
-    github_org: "auth0"
+    github_org: "example-org"
 `;
 
       await fs.writeFile(tempConfigPath, configContent);
@@ -219,7 +219,7 @@ projects:
 
     it('should skip validation for HTTP URLs', async () => {
       const srcDir = path.join(tempDir, 'src');
-      const httpRepo = 'https://github.com/auth0/nextjs-auth0.git';
+      const httpRepo = 'https://github.com/example-org/nextjs.git';
 
       const configContent = `
 global:
@@ -229,8 +229,8 @@ projects:
   test:
     name: "Test Project"
     repo: "${httpRepo}"
-    sample_repo: "https://github.com/auth0/samples.git"
-    github_org: "auth0"
+    sample_repo: "https://github.com/example-org/samples.git"
+    github_org: "example-org"
 `;
 
       await fs.writeFile(tempConfigPath, configContent);
@@ -257,7 +257,7 @@ projects:
     name: "Test Project"
     repo: "${sdkRepo}"
     sample_repo: "${sampleRepo}"
-    github_org: "auth0"
+    github_org: "example-org"
 `;
 
       await fs.writeFile(tempConfigPath, configContent);
@@ -276,7 +276,7 @@ projects:
     name: "Test Project"
     repo: "test-sdk"
     sample_repo: "test-samples"
-    github_org: "auth0"
+    github_org: "example-org"
 `;
 
       await fs.writeFile(tempConfigPath, configContent);

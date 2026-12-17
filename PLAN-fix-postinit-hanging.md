@@ -6,7 +6,7 @@
 - **Domain Context**: This is the same `NODE_OPTIONS` issue affecting tests, but now affecting post-init commands that spawn npm/pnpm processes
 - **Existing Patterns**: The codebase already handles this issue in test commands by clearing `NODE_OPTIONS`
 - **Affected Files**: `src/commands/init.ts` (executePostInitCommand function)
-- **Root Cause**: Post-init command `cd nextjs-auth0 && pnpm i && cd ../auth0-nextjs-samples/Sample-01 && pnpm i` spawns Node.js processes that get debugger attached
+- **Root Cause**: Post-init command `cd nextjs && pnpm i && cd ../nextjs-samples/Sample-01 && pnpm i` spawns Node.js processes that get debugger attached
 - **Evidence**: Terminal output shows "Waiting for the debugger to disconnect..." messages
 - **Self-Doubt Check**: Is this the same pattern used elsewhere in the codebase for handling NODE_OPTIONS?
 

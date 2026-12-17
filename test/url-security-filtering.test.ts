@@ -11,20 +11,20 @@ describe('URL Security Filtering', () => {
   describe('extractUrlsFromText', () => {
     it('should allow trusted domains', () => {
       const text = `
-        Check out this GitHub repo: https://github.com/auth0/nextjs-auth0
-        Documentation: https://docs.auth0.com/libraries/nextjs
+        Check out this GitHub repo: https://github.com/example-org/nextjs
+        Documentation: https://docs.github.com/libraries/nextjs
         Stack Overflow: https://stackoverflow.com/questions/123456/help
-        NPM package: https://npmjs.com/package/nextjs-auth0
+        NPM package: https://npmjs.com/package/nextjs
         Python docs: https://docs.python.org/3/library/
       `;
 
       const urls = contextDataFetcher.extractUrlsFromText(text);
 
       expect(urls).toEqual([
-        'https://github.com/auth0/nextjs-auth0',
-        'https://docs.auth0.com/libraries/nextjs',
+        'https://github.com/example-org/nextjs',
+        'https://docs.github.com/libraries/nextjs',
         'https://stackoverflow.com/questions/123456/help',
-        'https://npmjs.com/package/nextjs-auth0',
+        'https://npmjs.com/package/nextjs',
         'https://docs.python.org/3/library/',
       ]);
     });
@@ -36,7 +36,7 @@ describe('URL Security Filtering', () => {
         Evil developer site: https://developer.evil.com/exploit
         Dangerous API: https://api.attacker.com/ssrf
         Internal network: https://10.0.0.1:8080/admin
-        Bad domain: https://auth0.evil.com/phishing
+        Bad domain: https://example.evil.com/phishing
       `;
 
       const urls = contextDataFetcher.extractUrlsFromText(text);
@@ -47,9 +47,9 @@ describe('URL Security Filtering', () => {
 
     it('should handle mixed trusted and untrusted URLs', () => {
       const text = `
-        Good: https://github.com/auth0/auth0-react
+        Good: https://github.com/example-org/react
         Bad: https://myapi.com/evil
-        Good: https://docs.auth0.com/quickstart
+        Good: https://docs.github.com/quickstart
         Bad: https://api.malicious.com/steal
         Good: https://stackoverflow.com/questions/12345
       `;
@@ -57,23 +57,26 @@ describe('URL Security Filtering', () => {
       const urls = contextDataFetcher.extractUrlsFromText(text);
 
       expect(urls).toEqual([
-        'https://github.com/auth0/auth0-react',
-        'https://docs.auth0.com/quickstart',
+        'https://github.com/example-org/react',
+        'https://docs.github.com/quickstart',
         'https://stackoverflow.com/questions/12345',
       ]);
     });
 
     it('should handle malformed URLs gracefully', () => {
       const text = `
-        Good URL: https://github.com/auth0/auth0-react
+        Good URL: https://github.com/example-org/react
         Malformed: https://[invalid-url
-        Another good: https://docs.auth0.com/test
+        Another good: https://docs.github.com/test
         Bad protocol: ftp://github.com/test
       `;
 
       const urls = contextDataFetcher.extractUrlsFromText(text);
 
-      expect(urls).toEqual(['https://github.com/auth0/auth0-react', 'https://docs.auth0.com/test']);
+      expect(urls).toEqual([
+        'https://github.com/example-org/react',
+        'https://docs.github.com/test',
+      ]);
     });
 
     it('should reject the specific problematic domain from the user report', () => {
@@ -85,16 +88,16 @@ describe('URL Security Filtering', () => {
 
     it('should handle subdomain variations correctly', () => {
       const text = `
-        Trusted subdomain: https://raw.githubusercontent.com/auth0/auth0-react/main/README.md
+        Trusted subdomain: https://raw.githubusercontent.com/example-org/react/main/README.md
         Untrusted subdomain: https://evil.github.com/malicious
-        Another trusted: https://www.npmjs.com/package/auth0
+        Another trusted: https://www.npmjs.com/package/example-package
       `;
 
       const urls = contextDataFetcher.extractUrlsFromText(text);
 
       expect(urls).toEqual([
-        'https://raw.githubusercontent.com/auth0/auth0-react/main/README.md',
-        'https://www.npmjs.com/package/auth0',
+        'https://raw.githubusercontent.com/example-org/react/main/README.md',
+        'https://www.npmjs.com/package/example-package',
       ]);
     });
   });
@@ -119,7 +122,7 @@ describe('URL Security Filtering', () => {
     it('should block URLs that could bypass with similar domain names', () => {
       const maliciousDomains = [
         'https://github.com.evil.com/fake',
-        'https://auth0.com.malicious.org/phishing',
+        'https://example.com.malicious.org/phishing',
         'https://npmjs.com.attacker.net/trojan',
         'https://stackoverflow.com.fake.site/bad',
       ];

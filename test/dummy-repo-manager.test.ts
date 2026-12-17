@@ -45,7 +45,7 @@ describe('DummyRepoManager', () => {
     expect(await fs.pathExists(path.join(repoPath, '.git'))).toBe(true);
     expect(await fs.pathExists(path.join(repoPath, 'package.json'))).toBe(true);
     expect(await fs.pathExists(path.join(repoPath, 'pages/index.js'))).toBe(true);
-    expect(await fs.pathExists(path.join(repoPath, 'pages/api/auth/[...auth0].js'))).toBe(true);
+    expect(await fs.pathExists(path.join(repoPath, 'pages/api/auth/[...auth].js'))).toBe(true);
 
     const packageJson = await fs.readJson(path.join(repoPath, 'package.json'));
     expect(packageJson.name).toBe('test-sample-app');

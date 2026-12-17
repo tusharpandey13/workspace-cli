@@ -12,7 +12,7 @@
 - Isolated and configurable git-workree backed workspaces.
 - Ideal for monorepos and AI assited development.
 - Automatically fetches context from github issues and PRs
-- Feature-focused directory structure(`/src/next/feat/sso/nextjs-auth0`) instead of project-focused(`/src/nextjs-auth0`)
+- Feature-focused directory structure(`/src/next/feat/sso/nextjs`) instead of project-focused(`/src/nextjs`)
 
 ---
 
@@ -23,22 +23,22 @@ npm add -g @tusharpandey13/space-cli
 ```
 
 **That's it!** You now have isolated directories for your main repo and samples, ready for development.  
-`space` comes **pre-configured** with popular auth0 SDK repos including web, mobile, server and cli repos. Please take a look at the [compatibility matrix](#-compatibility-matrix) for more info.
+`space` comes **pre-configured** with popular SDK repos including web, mobile, server and cli repos. Please take a look at the [compatibility matrix](#-compatibility-matrix) for more info.
 
 You can now just run:
 
 ```bash
-space init auth0-spa-js feat/something
+space init spa-js feat/something
 ```
 
 and it will create:
 
 ```
-~/src/workspaces/auth0-spa-js/feat/something/
-├── auth0-spa-js/               # Main SDK repository worktree, checked out to your branch
+~/src/workspaces/spa-js/feat/something/
+├── spa-js/               # Main SDK repository worktree, checked out to your branch
 │   ├── src/
 │   └── ...
-├── auth0-spa-js-sample/        # Sample app repository worktree, checked out to your branch
+├── spa-js-sample/        # Sample app repository worktree, checked out to your branch
 │   ├── 01-Login/
 │   └── ...
 ├── .env.local                  # Environment configuration (copied from templates)
@@ -81,19 +81,19 @@ A sample config is provided below:
 ```yaml
 # ~/.space-config.yaml
 projects:
-  nextjs-auth0:
-    name: 'NextJS Auth0 SDK'
-    repo: 'https://github.com/auth0/nextjs-auth0.git'
-    sample_repo: 'https://github.com/auth0-samples/auth0-nextjs-samples.git'
+  nextjs:
+    name: 'NextJS SDK'
+    repo: 'https://github.com/example-org/nextjs.git'
+    sample_repo: 'https://github.com/example-org/nextjs-samples.git'
     env_file: 'next.env.local'
-    post-init: 'cd nextjs-auth0 && pnpm i && cd ../auth0-nextjs-samples/Sample-01 && pnpm i'
+    post-init: 'cd nextjs && pnpm i && cd ../nextjs-samples/Sample-01 && pnpm i'
 
-  auth0-java:
-    name: 'Auth0 Java Management SDK'
-    repo: 'https://github.com/auth0/auth0-java.git'
-    sample_repo: 'https://github.com/auth0-samples/auth0-spring-security-mvc-sample.git'
-    env_file: 'auth0-java.env.local'
-    post-init: 'cd auth0-java && ./gradlew build && cd ../auth0-spring-security-mvc-sample && ./gradlew build'
+  java:
+    name: 'Java Management SDK'
+    repo: 'https://github.com/example-org/java.git'
+    sample_repo: 'https://github.com/example-org/spring-security-mvc-sample.git'
+    env_file: 'java.env.local'
+    post-init: 'cd java && ./gradlew build && cd ../spring-security-mvc-sample && ./gradlew build'
 
 global:
   src_dir: '~/src' # Where to create workspaces
@@ -128,22 +128,22 @@ These are automatically copied to new workspaces.
 
 These projects come configured out-of-the-box with `space-cli` and dont need much configuration changes. You can of course, add more or edit these:
 
-| Category           | Project Key                | Repository                                                                    | Sample Repository                                                                      | Tech Stack   |
-| ------------------ | -------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------ |
-| **Web SDKs**       | `auth0-spa-js`             | [auth0-spa-js](https://github.com/auth0/auth0-spa-js)                         | [spa-js-samples](https://github.com/tusharpandey13/auth0-spa-js-sample)                | Vanilla JS   |
-|                    | `auth0-react`              | [auth0-react](https://github.com/auth0/auth0-react)                           | [react-samples](https://github.com/auth0-samples/auth0-react-samples)                  | React        |
-|                    | `nextjs-auth0`             | [nextjs-auth0](https://github.com/auth0/nextjs-auth0)                         | [nextjs-samples](https://github.com/auth0-samples/auth0-nextjs-samples)                | Next.js      |
-|                    | `auth0-angular`            | [auth0-angular](https://github.com/auth0/auth0-angular)                       | [angular-samples](https://github.com/auth0-samples/auth0-angular-samples)              | Angular      |
-|                    | `auth0-vue`                | [auth0-vue](https://github.com/auth0/auth0-vue)                               | [vue-samples](https://github.com/auth0-samples/auth0-vue-samples)                      | Vue.js       |
-|                    | `lock`                     | [lock](https://github.com/auth0/lock)                                         | [javascript-samples](https://github.com/auth0-samples/auth0-javascript-samples)        | JavaScript   |
-| **Server SDKs**    | `node-auth0`               | [node-auth0](https://github.com/auth0/node-auth0)                             | [nodejs-samples](https://github.com/auth0-samples/auth0-nodejs-samples)                | Node.js      |
-|                    | `express-openid-connect`   | [express-openid-connect](https://github.com/auth0/express-openid-connect)     | [express-samples](https://github.com/auth0-samples/auth0-express-webapp-sample)        | Express.js   |
-|                    | `auth0-java`               | [auth0-java](https://github.com/auth0/auth0-java)                             | [spring-mvc-sample](https://github.com/auth0-samples/auth0-spring-security-mvc-sample) | Java         |
-|                    | `java-jwt`                 | [java-jwt](https://github.com/auth0/java-jwt)                                 | [java-samples](https://github.com/auth0-samples/auth0-java-samples)                    | Java JWT     |
-|                    | `jwks-rsa-java`            | [jwks-rsa-java](https://github.com/auth0/jwks-rsa-java)                       | [spring-mvc-sample](https://github.com/auth0-samples/auth0-spring-security-mvc-sample) | Java JWKS    |
-| **Mobile SDKs**    | `react-native-auth0`       | [react-native-auth0](https://github.com/auth0/react-native-auth0)             | [react-native-sample](https://github.com/auth0-samples/auth0-react-native-sample)      | React Native |
-| **Infrastructure** | `terraform-provider-auth0` | [terraform-provider-auth0](https://github.com/auth0/terraform-provider-auth0) | [terraform-provider-auth0](https://github.com/auth0/terraform-provider-auth0)          | Terraform    |
-|                    | `wordpress`                | [wordpress](https://github.com/auth0/wordpress)                               | [wordpress](https://github.com/auth0/wordpress)                                        | WordPress    |
+| Category           | Project Key              | Repository                                                                      | Sample Repository                                                              | Tech Stack   |
+| ------------------ | ------------------------ | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------ |
+| **Web SDKs**       | `spa-js`                 | [spa-js](https://github.com/example-org/spa-js)                                 | [spa-js-samples](https://github.com/tusharpandey13/spa-js-sample)              | Vanilla JS   |
+|                    | `react`                  | [react](https://github.com/example-org/react)                                   | [react-samples](https://github.com/example-org/react-samples)                  | React        |
+|                    | `nextjs`                 | [nextjs](https://github.com/example-org/nextjs)                                 | [nextjs-samples](https://github.com/example-org/nextjs-samples)                | Next.js      |
+|                    | `angular`                | [angular](https://github.com/example-org/angular)                               | [angular-samples](https://github.com/example-org/angular-samples)              | Angular      |
+|                    | `vue`                    | [vue](https://github.com/example-org/vue)                                       | [vue-samples](https://github.com/example-org/vue-samples)                      | Vue.js       |
+|                    | `lock`                   | [lock](https://github.com/example-org/lock)                                     | [javascript-samples](https://github.com/example-org/javascript-samples)        | JavaScript   |
+| **Server SDKs**    | `node`                   | [node](https://github.com/example-org/node)                                     | [nodejs-samples](https://github.com/example-org/nodejs-samples)                | Node.js      |
+|                    | `express-openid-connect` | [express-openid-connect](https://github.com/example-org/express-openid-connect) | [express-samples](https://github.com/example-org/express-webapp-sample)        | Express.js   |
+|                    | `java`                   | [java](https://github.com/example-org/java)                                     | [spring-mvc-sample](https://github.com/example-org/spring-security-mvc-sample) | Java         |
+|                    | `java-jwt`               | [java-jwt](https://github.com/example-org/java-jwt)                             | [java-samples](https://github.com/example-org/java-samples)                    | Java JWT     |
+|                    | `jwks-rsa-java`          | [jwks-rsa-java](https://github.com/example-org/jwks-rsa-java)                   | [spring-mvc-sample](https://github.com/example-org/spring-security-mvc-sample) | Java JWKS    |
+| **Mobile SDKs**    | `react-native`           | [react-native](https://github.com/example-org/react-native)                     | [react-native-sample](https://github.com/example-org/react-native-sample)      | React Native |
+| **Infrastructure** | `terraform-provider`     | [terraform-provider](https://github.com/example-org/terraform-provider)         | [terraform-provider](https://github.com/example-org/terraform-provider)        | Terraform    |
+|                    | `wordpress`              | [wordpress](https://github.com/example-org/wordpress)                           | [wordpress](https://github.com/example-org/wordpress)                          | WordPress    |
 
 ---
 

@@ -87,7 +87,7 @@
 #### Project Configuration Overhaul
 
 - **Removed**: `node` and `react` project configurations
-- **Added**: `spa` (Auth0 SPA JS SDK) project configuration
+- **Added**: `spa` (SPA JS SDK) project configuration
 - **Updated**: Configuration now supports flexible path formats
 
 #### Enhanced Path Support
@@ -161,10 +161,10 @@
 
 ```yaml
 spa:
-  name: 'Auth0 SPA JS SDK'
-  sdk_repo: '~/src/auth0-spa-js'
-  sample_repo: 'https://github.com/tusharpandey13/auth0-spa-js-debug-app.git'
-  github_org: 'auth0'
+  name: 'SPA JS SDK'
+  sdk_repo: '~/src/spa-js'
+  sample_repo: 'https://github.com/tusharpandey13/spa-js-debug-app.git'
+  github_org: 'example-org'
   sample_app_path: '/Users/tushar.pandey/src/spajs/spatest'
   env_file: 'spa.env.local'
 ```

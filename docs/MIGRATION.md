@@ -51,8 +51,8 @@ space init next feature/enhanced-auth
 projects:
   next:
     name: 'Next.js Project'
-    repo: 'https://github.com/auth0/nextjs-auth0.git'
-    sample_repo: 'https://github.com/auth0-samples/auth0-nextjs-samples.git' # Enhanced!
+    repo: 'https://github.com/example-org/nextjs.git'
+    sample_repo: 'https://github.com/example-org/nextjs-samples.git' # Enhanced!
     env_file: 'next.env.local' # Enhanced!
 ```
 
@@ -127,7 +127,7 @@ venv/
 When `env_file` is configured but missing:
 
 ```bash
-space init auth0-nextjs feature/sso
+space init nextjs feature/sso
 # Prompts: "Environment file 'next.env.local' is required but not configured.
 #          Would you like to set it up now? (y/n)"
 # Copies template with proper placeholder substitution

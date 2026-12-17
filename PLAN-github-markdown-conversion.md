@@ -2,7 +2,7 @@
 
 ## ANALYZE
 
-- **Problem**: Convert the Confluence-formatted Auth0 page to simple GitHub markdown format
+- **Problem**: Convert the Confluence-formatted page to simple GitHub markdown format
 - **Affected Files**: Will create a new GitHub markdown version of the Confluence page
 - **Risks**: Need to ensure all information is preserved while converting formatting
 
@@ -20,5 +20,5 @@
 ## NOTES
 
 - Use GitHub-style callout boxes for visual emphasis
-- Maintain the Auth0-specific focus and all technical details
+- Maintain the specific focus and all technical details
 - Ensure the document remains as comprehensive as the original

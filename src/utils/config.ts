@@ -608,7 +608,7 @@ export class ConfigManager {
   /**
    * Find project by project key or repository name
    * Supports both config.yaml project keys (e.g., 'java', 'next') and
-   * extracted repository names (e.g., 'auth0-java', 'nextjs-auth0')
+   * extracted repository names (e.g., 'java', 'nextjs')
    */
   findProject(identifier: string): { projectKey: string; project: ProjectConfig } {
     if (!this.config || !this.config.projects) {

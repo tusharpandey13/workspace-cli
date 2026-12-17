@@ -22,7 +22,7 @@ run_happy_path_tests() {
     run_test_case "HAPPY-01" "Setup new configuration" 0 "" "" \
         setup --non-interactive --src-dir "$TEST_BASE_DIR/src" --workspace-base workspaces \
         --env-files-dir "$TEST_BASE_DIR/env-files" \
-        --add-project "test:Test Project:https://github.com/auth0/nextjs-auth0.git"
+        --add-project "test:Test Project:https://github.com/example-org/nextjs.git"
     
     # Generate config for subsequent tests
     config_file=$(generate_test_config "main_test")
@@ -178,19 +178,19 @@ run_edge_case_tests() {
     run_test_case "EDGE-01" "Custom config file path" 0 "" "$custom_config" \
         list --non-interactive
     
-    # EDGE-02: Init with repository name match (using existing nextjs-auth0 in config)
+    # EDGE-02: Init with repository name match (using existing nextjs in config)
     # Update config to include a project that can be matched by repo name
     cat >> "$config_file" << 'EOF'
-  nextjs-auth0-project:
-    name: 'Next.js Auth0'
-    repo: 'https://github.com/auth0/nextjs-auth0.git'
+  nextjs-project:
+    name: 'Next.js'
+    repo: 'https://github.com/example-org/nextjs.git'
 EOF
     
     run_test_case "EDGE-02" "Init with repository name match" 0 "Workspace location" "$config_file" \
-        init nextjs-auth0 feature/repo-name-test --non-interactive
+        init nextjs feature/repo-name-test --non-interactive
     
     # Clean up
-    run_space_command "$config_file" clean nextjs-auth0-project "feature/repo-name-test" --force --non-interactive >/dev/null 2>&1 || true
+    run_space_command "$config_file" clean nextjs-project "feature/repo-name-test" --force --non-interactive >/dev/null 2>&1 || true
     
     # EDGE-03: Multiple GitHub issue IDs (use mocking for reliability)
     export GH_MOCK=1
@@ -276,7 +276,7 @@ run_verification_tests() {
     # VERIFY-03: Config file generation
     rm -f "$config_file"
     run_space_command "" setup --non-interactive --src-dir "$TEST_BASE_DIR/src" \
-        --add-project "verify:Verify:https://github.com/auth0/nextjs-auth0.git" >/dev/null 2>&1 || true
+        --add-project "verify:Verify:https://github.com/example-org/nextjs.git" >/dev/null 2>&1 || true
     
     # Check for generated config in isolated test config directory
     # Config path is set by run_space_command via SPACE_CONFIG_PATH env var
@@ -310,7 +310,7 @@ run_integration_tests() {
     
     # Setup
     if ! run_space_command "" setup --non-interactive --src-dir "$TEST_BASE_DIR/src" \
-        --add-project "workflow:Workflow:https://github.com/auth0/nextjs-auth0.git" >/dev/null 2>&1; then
+        --add-project "workflow:Workflow:https://github.com/example-org/nextjs.git" >/dev/null 2>&1; then
         workflow_success=false
     fi
     

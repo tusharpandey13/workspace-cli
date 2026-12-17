@@ -193,10 +193,10 @@ Examples:
     Show all spaces across all projects
 
   $ space list next
-    Show only Next.js Auth0 spaces
+    Show only Next.js spaces
 
   $ space list node
-    Show only Node.js Auth0 spaces
+    Show only Node.js spaces
 
 Description:
   This command displays all currently active spaces. Each space
